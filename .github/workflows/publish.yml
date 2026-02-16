@@ -1,6 +1,11 @@
 name: Mantle AI CUDA
 
 on:
+  push:
+    branches: [ "12.8-cu128" ]
+    tags: [ 'v*.*.*' ]
+  pull_request:
+    branches: [ "12.8-cu128" ]
   workflow_dispatch:
 
 env:
@@ -13,6 +18,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write
 
     steps:
       - name: Checkout
